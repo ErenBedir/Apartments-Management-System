@@ -1,0 +1,6 @@
+# Depo kökü web'e açıksa hassas klasörleri kapat
+RedirectMatch 403 ^/?(src|data|bin|tests)(/|$)
+<FilesMatch "^(config\.php|config\.example\.php|composer\.(json|lock)|.*\.sqlite.*)$">
+  Require all denied
+</FilesMatch>
+DirectoryIndex index.php
